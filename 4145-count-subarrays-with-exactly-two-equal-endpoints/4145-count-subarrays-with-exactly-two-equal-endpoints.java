@@ -1,19 +1,15 @@
 class Solution {
     public int countSubarrays(int[] nums) {
-        HashMap<Integer, Integer>map = new HashMap<>();
-
-        for(int i : nums){
-            if(!map.containsKey(i)){
-                map.put(i, 0);
-            }
-
-            map.put(i,map.get(i)+1);
-        }
+        HashSet<Integer>set = new HashSet<>();
 
         int sum=0;
 
-        for(int i : map.values()){
-            sum+=i-1;
+        for(int i : nums){
+            if(set.contains(i)){
+                sum++;
+            }
+
+            set.add(i);
         }
 
         return sum;
