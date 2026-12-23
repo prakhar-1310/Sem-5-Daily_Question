@@ -18,7 +18,7 @@ class Solution {
             return null;
         }
 
-        if(node.val == q.val || node.val == p.val){
+        if(node == q || node == p){
             return node;
         }
 
